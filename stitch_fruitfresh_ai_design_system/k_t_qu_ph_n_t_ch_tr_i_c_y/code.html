@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kết quả phân tích - FruitCheck AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#9e4036",
+                        "danger-border": "#FECACA",
+                        "on-surface": "#161d16",
+                        "text-secondary": "#64748B",
+                        "outline-variant": "#bccbb9",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f3fcef",
+                        "border": "#E2E8F0",
+                        "surface-container-highest": "#dce5d9",
+                        "on-secondary-fixed": "#231b00",
+                        "on-primary-fixed": "#002109",
+                        "on-secondary-container": "#6f5900",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#edf6ea",
+                        "rotten-dark": "#7C2D12",
+                        "secondary-fixed-dim": "#eec200",
+                        "on-primary-fixed-variant": "#005321",
+                        "danger": "#B91C1C",
+                        "secondary-container": "#fed01b",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e8f0e4",
+                        "secondary-fixed": "#ffe083",
+                        "danger-subtle": "#FEF2F2",
+                        "on-background": "#161d16",
+                        "tertiary-container": "#ff8b7c",
+                        "background": "#F8FAFC",
+                        "secondary": "#735c00",
+                        "on-surface-variant": "#3d4a3d",
+                        "surface-container-high": "#e2ebde",
+                        "on-tertiary-container": "#76231b",
+                        "inverse-on-surface": "#ebf3e7",
+                        "primary-fixed-dim": "#4ae176",
+                        "success-subtle": "#F0FDF4",
+                        "inverse-primary": "#4ae176",
+                        "surface-variant": "#dce5d9",
+                        "on-tertiary-fixed": "#410001",
+                        "surface": "#FFFFFF",
+                        "primary-fixed": "#6bff8f",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d4ddd0",
+                        "on-tertiary-fixed-variant": "#7f2a21",
+                        "on-primary-container": "#004b1e",
+                        "error-container": "#ffdad6",
+                        "outline": "#6d7b6c",
+                        "primary": "#006e2f",
+                        "inverse-surface": "#2a322a",
+                        "text-primary": "#0F172A",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "success-border": "#BBF7D0",
+                        "surface-tint": "#006e2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "32px",
+                        "xl": "48px",
+                        "md": "24px",
+                        "container-max": "640px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body": ["Inter"],
+                        "caption": ["Inter"],
+                        "page-title": ["Inter"],
+                        "section-title": ["Inter"],
+                        "button-label": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "caption": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "page-title": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "section-title": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "button-label": ["16px", { "lineHeight": "1", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-text-primary min-h-screen flex flex-col font-body text-body">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-surface docked full-width top-0 bg-surface dark:bg-on-surface flat no shadows flex justify-between items-center w-full px-sm max-w-container-max mx-auto h-16 sticky z-40">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 0;">nutrition</span>
+<h1 class="font-page-title text-page-title font-bold text-primary dark:text-primary-fixed-dim">FruitCheck AI</h1>
+</div>
+<button class="hover:bg-surface-container dark:hover:bg-surface-variant transition-colors active:scale-95 duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-sm py-lg mb-24 flex flex-col gap-lg">
+<!-- Page Title -->
+<div>
+<h2 class="font-section-title text-section-title text-text-primary">Kết quả phân tích</h2>
+<p class="font-caption text-caption text-text-secondary mt-base">Hệ thống AI đã phân tích hình ảnh của bạn.</p>
+</div>
+<!-- Result Hero Card -->
+<div class="bg-surface border border-border rounded-[24px] overflow-hidden shadow-sm relative">
+<!-- Analyzed Image -->
+<div class="w-full h-64 bg-surface-container-high relative">
+<img alt="A perfect, shiny red apple." class="w-full h-full object-cover" data-alt="A pristine, glossy red apple sitting on a clean, bright surface. The lighting is soft and studio-quality, highlighting the natural curves and vibrant crimson color of the fruit. The background is a clean, minimal white, fitting perfectly into a modern agriculture-tech application interface that emphasizes organic freshness and high-fidelity machine learning accuracy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Ts_GEjLe0Ym5mQU5AvukH6bhRJYGjWNjWAwomSNGcpHiOJUzEO53S6v8vz6eWyTQTYqMRqjyoly39QuDC4_-muIXl06i6LTCm9i4r0BickKWhSODzQ9CThIrVssZpsrL9N-iRfPlCbhYxcPoygvn2ad8h8WmSQpMgfW2v0xB9A6MPqbjIOCIMR7DRzqVho5hGQUdjmtbYYvS3pGffYhV_aDbTyvOGTKKtcz4hZNoFQXg5ayVEzHB54rsCjQeX8QBcYOgDQrvl_s7"/>
+<!-- Overlay Badge -->
+<div class="absolute top-sm right-sm bg-success-subtle border border-success-border rounded-full px-4 py-2 flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[#166534] text-xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-button-label text-button-label text-[#166534]">TƯƠI (HEALTHY)</span>
+</div>
+</div>
+<div class="p-sm md:p-md flex flex-col gap-sm">
+<!-- Confidence Section -->
+<div class="flex flex-col gap-base">
+<div class="flex justify-between items-center">
+<span class="font-body text-body font-semibold">Độ tin cậy</span>
+<span class="font-body text-body font-bold text-primary">98%</span>
+</div>
+<!-- Custom Progress Bar -->
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 98%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed Info List -->
+<div class="bg-surface border border-border rounded-xl p-md flex flex-col gap-sm">
+<h3 class="font-section-title text-section-title pb-xs border-b border-border">Thông tin chi tiết</h3>
+<div class="flex flex-col gap-xs">
+<div class="flex items-start gap-xs">
+<span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 0;">category</span>
+<div>
+<span class="font-caption text-caption text-text-secondary block">Loại trái cây</span>
+<span class="font-body text-body font-semibold">Táo đỏ (Red Apple)</span>
+</div>
+</div>
+<div class="flex items-start gap-xs mt-sm">
+<span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 0;">health_metrics</span>
+<div>
+<span class="font-caption text-caption text-text-secondary block">Tình trạng</span>
+<span class="font-body text-body font-semibold text-[#166534]">Tốt - Không phát hiện hư hỏng</span>
+</div>
+</div>
+<div class="flex items-start gap-xs mt-sm">
+<span class="material-symbols-outlined text-primary mt-1" style="font-variation-settings: 'FILL' 0;">tips_and_updates</span>
+<div>
+<span class="font-caption text-caption text-text-secondary block">Gợi ý</span>
+<span class="font-body text-body">Có thể sử dụng ngay hoặc bảo quản trong tủ lạnh để giữ độ tươi ngon lâu hơn.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col md:flex-row gap-sm mt-xs">
+<button class="flex-1 bg-primary-container text-on-primary font-button-label text-button-label py-4 px-6 rounded-xl flex items-center justify-center gap-xs hover:bg-surface-tint hover:shadow-md transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">photo_camera</span>
+                Kiểm tra ảnh mới
+            </button>
+<button class="flex-1 bg-surface border border-border text-text-primary font-button-label text-button-label py-4 px-6 rounded-xl flex items-center justify-center gap-xs hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">bookmark</span>
+                Lưu vào lịch sử
+            </button>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-sm py-xs bg-surface dark:bg-on-surface border-t border-border shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container dark:bg-primary-fixed-dim dark:text-on-primary-fixed-variant rounded-xl px-4 py-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-button-label text-caption mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-button-label text-caption mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-button-label text-caption mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

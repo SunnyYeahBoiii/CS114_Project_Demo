@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FruitCheck AI - Image Preview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#3d4a3d",
+                        "tertiary-container": "#ff8b7c",
+                        "background": "#F8FAFC",
+                        "secondary": "#735c00",
+                        "surface-variant": "#dce5d9",
+                        "on-tertiary-fixed": "#410001",
+                        "surface": "#FFFFFF",
+                        "primary-fixed": "#6bff8f",
+                        "tertiary-fixed": "#ffdad5",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e2ebde",
+                        "on-tertiary-container": "#76231b",
+                        "inverse-on-surface": "#ebf3e7",
+                        "primary-fixed-dim": "#4ae176",
+                        "success-subtle": "#F0FDF4",
+                        "inverse-primary": "#4ae176",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d4ddd0",
+                        "on-tertiary-fixed-variant": "#7f2a21",
+                        "on-primary-container": "#004b1e",
+                        "error-container": "#ffdad6",
+                        "outline": "#6d7b6c",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#574500",
+                        "inverse-surface": "#2a322a",
+                        "text-primary": "#0F172A",
+                        "tertiary-fixed-dim": "#ffb4a9",
+                        "success-border": "#BBF7D0",
+                        "surface-tint": "#006e2f",
+                        "primary": "#006e2f",
+                        "on-surface": "#161d16",
+                        "text-secondary": "#64748B",
+                        "outline-variant": "#bccbb9",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#22c55e",
+                        "error": "#ba1a1a",
+                        "tertiary": "#9e4036",
+                        "danger-border": "#FECACA",
+                        "on-secondary-fixed": "#231b00",
+                        "on-primary-fixed": "#002109",
+                        "on-secondary-container": "#6f5900",
+                        "surface-bright": "#f3fcef",
+                        "border": "#E2E8F0",
+                        "surface-container-highest": "#dce5d9",
+                        "secondary-fixed-dim": "#eec200",
+                        "on-primary-fixed-variant": "#005321",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#edf6ea",
+                        "rotten-dark": "#7C2D12",
+                        "surface-container": "#e8f0e4",
+                        "secondary-fixed": "#ffe083",
+                        "danger-subtle": "#FEF2F2",
+                        "on-background": "#161d16",
+                        "danger": "#B91C1C",
+                        "secondary-container": "#fed01b",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "640px",
+                        "xs": "8px",
+                        "sm": "16px",
+                        "base": "4px",
+                        "lg": "32px",
+                        "xl": "48px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "section-title": ["Inter"],
+                        "button-label": ["Inter"],
+                        "page-title": ["Inter"],
+                        "caption": ["Inter"],
+                        "body": ["Inter"]
+                    },
+                    "fontSize": {
+                        "section-title": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "button-label": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "page-title": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "caption": ["14px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "body": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-between items-center w-full">
+<div class="w-full max-w-container-max flex flex-col min-h-screen relative shadow-2xl bg-background">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-sm py-xs bg-surface dark:bg-on-surface-variant fixed top-0 max-w-container-max z-50 shadow-none border-none">
+<button class="text-primary dark:text-primary-fixed active:scale-95 transition-transform hover:opacity-80 flex items-center justify-center p-xs rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-page-title text-page-title font-bold text-primary dark:text-primary-fixed tracking-tight truncate px-sm">
+                FruitCheck AI
+            </h1>
+<button class="text-primary dark:text-primary-fixed active:scale-95 transition-transform hover:opacity-80 flex items-center justify-center p-xs rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-[80px] pb-[100px] px-sm flex flex-col gap-lg items-center w-full">
+<!-- Instruction Text -->
+<div class="w-full text-center mt-md px-sm">
+<p class="font-body text-body text-text-secondary leading-relaxed">
+                    Vui lòng nhấn nút <span class="font-bold">"Phân loại ảnh"</span> để bắt đầu quá trình phân tích.
+                </p>
+</div>
+<!-- Image Preview Container -->
+<div class="w-full max-w-[400px] aspect-square rounded-[24px] overflow-hidden bg-surface flex items-center justify-center relative shadow-sm transition-all duration-300 hover:shadow-md hover:bg-success-subtle group border border-border">
+<img alt="Fresh apple preview" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A striking, high-resolution macro photograph of a perfectly ripe, vibrant red apple resting on a pristine, minimalist white surface. The lighting is bright, soft, and uniformly diffused, creating a modern, high-key light-mode aesthetic that emphasizes the fruit's flawless, shiny skin and natural freshness. The background is a gently blurred, sterile agricultural-tech laboratory setting, conveying a sense of clean, organic precision and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlxESeWXXs5q-xWlgGu_6SWgj_0xNSpAn3vZ1OTulWERXcx7kgNScL09n5m5IjMdMebpc89jwlsWT-9UzH9PZOIeyubAX3suKEu8K39AeS7KPF7ehmr_bHPW7bILR_v68TBU54CgUo_yRK3YieXYwMtzdJGGMkFJ2we70h9N4WwFBXCRcFUXmeNq2wLN5eU4susUf-aqLCS20-eVKoWH3KOSenS3boa3u7jwPeYLdfeL9QX3FVqiX1AS41lg9A4ajFYHzKivC44WPT"/>
+<!-- Overlay Gradient for better contrast at edges if needed -->
+<div class="absolute inset-0 bg-gradient-to-b from-black/5 to-transparent pointer-events-none"></div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-sm w-full mt-auto pt-lg px-sm max-w-[400px]">
+<button class="bg-primary-container text-surface font-button-label text-button-label rounded-[12px] py-sm px-lg w-full text-center flex justify-center items-center hover:opacity-90 active:scale-95 transition-all shadow-sm">
+                    Phân loại ảnh
+                </button>
+<button class="bg-surface border border-border text-text-secondary font-button-label text-button-label rounded-[12px] py-sm px-lg w-full text-center flex justify-center items-center hover:bg-surface-container-low hover:text-primary hover:border-outline-variant active:scale-95 transition-all">
+                    Chọn ảnh khác
+                </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full max-w-container-max z-50 flex justify-around items-center px-sm py-xs bg-surface dark:bg-inverse-surface rounded-t-xl shadow-sm border-none pb-sm pt-xs">
+<!-- Active Item: Home -->
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-container text-on-primary-container dark:text-primary-fixed rounded-full px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption text-caption mt-base">Home</span>
+</button>
+<!-- Inactive Item: History -->
+<button class="flex flex-col items-center justify-center text-text-secondary dark:text-surface-variant px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200 rounded-full group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">history</span>
+<span class="font-caption text-caption mt-base group-hover:text-primary transition-colors">History</span>
+</button>
+<!-- Inactive Item: Settings -->
+<button class="flex flex-col items-center justify-center text-text-secondary dark:text-surface-variant px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200 rounded-full group">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-caption text-caption mt-base group-hover:text-primary transition-colors">Settings</span>
+</button>
+</nav>
+</div>
+</body></html>

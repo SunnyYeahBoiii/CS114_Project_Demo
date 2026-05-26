@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FruitCheck AI - Phân Loại Trái Cây</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#fed01b",
+                    "text-primary": "#0F172A",
+                    "surface-dim": "#d4ddd0",
+                    "primary": "#006e2f",
+                    "surface": "#FFFFFF",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#002109",
+                    "tertiary-fixed": "#ffdad5",
+                    "surface-container-highest": "#dce5d9",
+                    "on-tertiary-fixed": "#410001",
+                    "inverse-primary": "#4ae176",
+                    "background": "#F8FAFC",
+                    "surface-container-low": "#edf6ea",
+                    "on-tertiary-container": "#76231b",
+                    "surface-variant": "#dce5d9",
+                    "inverse-surface": "#2a322a",
+                    "tertiary-container": "#ff8b7c",
+                    "surface-container": "#e8f0e4",
+                    "primary-container": "#22c55e",
+                    "tertiary-fixed-dim": "#ffb4a9",
+                    "on-secondary-container": "#6f5900",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e2ebde",
+                    "primary-fixed": "#6bff8f",
+                    "on-secondary-fixed": "#231b00",
+                    "on-tertiary": "#ffffff",
+                    "border": "#E2E8F0",
+                    "on-primary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-bright": "#f3fcef",
+                    "danger-subtle": "#FEF2F2",
+                    "success-subtle": "#F0FDF4",
+                    "on-primary-container": "#004b1e",
+                    "on-primary-fixed-variant": "#005321",
+                    "on-error-container": "#93000a",
+                    "danger-border": "#FECACA",
+                    "text-secondary": "#64748B",
+                    "outline": "#6d7b6c",
+                    "error-container": "#ffdad6",
+                    "on-surface": "#161d16",
+                    "secondary": "#735c00",
+                    "on-background": "#161d16",
+                    "surface-tint": "#006e2f",
+                    "primary-fixed-dim": "#4ae176",
+                    "tertiary": "#9e4036",
+                    "success-border": "#BBF7D0",
+                    "on-secondary-fixed-variant": "#574500",
+                    "inverse-on-surface": "#ebf3e7",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#3d4a3d",
+                    "secondary-fixed-dim": "#eec200",
+                    "rotten-dark": "#7C2D12",
+                    "on-tertiary-fixed-variant": "#7f2a21",
+                    "danger": "#B91C1C",
+                    "secondary-fixed": "#ffe083",
+                    "outline-variant": "#bccbb9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "8px",
+                    "lg": "32px",
+                    "xl": "48px",
+                    "sm": "16px",
+                    "md": "24px",
+                    "container-max": "640px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "section-title": [
+                            "Inter"
+                    ],
+                    "page-title": [
+                            "Inter"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ],
+                    "body": [
+                            "Inter"
+                    ],
+                    "button-label": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "section-title": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "page-title": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "caption": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "button-label": [
+                            "16px",
+                            {
+                                    "lineHeight": "1",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-text-primary min-h-screen flex flex-col font-body text-body">
+<!-- TopAppBar (Mobile & Web Compatible Container) -->
+<header class="bg-surface dark:bg-on-surface-variant text-primary dark:text-primary-fixed docked full-width top-0 flat no shadows flex justify-between items-center w-full px-sm py-xs">
+<button aria-label="Menu" class="hover:opacity-80 transition-opacity active:scale-95 transition-transform flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined text-page-title" data-icon="menu">menu</span>
+</button>
+<h1 class="font-page-title text-page-title font-bold text-primary dark:text-primary-fixed">FruitCheck AI</h1>
+<button aria-label="Account" class="hover:opacity-80 transition-opacity active:scale-95 transition-transform flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined text-page-title" data-icon="account_circle">account_circle</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center w-full max-w-container-max mx-auto px-sm pt-md pb-24">
+<!-- Hero Section -->
+<section class="text-center w-full mb-lg">
+<h2 class="font-section-title text-section-title text-text-primary mb-xs">Kiểm tra trái cây tươi hay hỏng</h2>
+<p class="font-body text-body text-text-secondary">Sử dụng AI để nhận biết tình trạng của trái cây một cách nhanh chóng và chính xác.</p>
+</section>
+<!-- Upload Card -->
+<section class="w-full mb-md">
+<div class="bg-surface border-2 border-dashed border-text-secondary/50 rounded-[24px] p-lg flex flex-col items-center justify-center text-center cursor-pointer hover:bg-primary-container/5 transition-colors group">
+<div class="bg-primary-container/10 p-md rounded-full mb-sm group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 class="font-section-title text-section-title text-text-primary mb-xs">Tải ảnh trái cây</h3>
+<p class="font-caption text-caption text-text-secondary">Kéo thả hoặc chọn ảnh từ thiết bị</p>
+<p class="font-caption text-caption text-text-secondary mt-xs text-xs opacity-70">Hỗ trợ định dạng: JPG, PNG, WEBP</p>
+</div>
+</section>
+<!-- Camera Button -->
+<section class="w-full mb-lg">
+<button class="w-full bg-surface border border-border rounded-lg py-sm px-md flex items-center justify-center gap-xs hover:bg-surface-container-low transition-colors shadow-sm">
+<span class="material-symbols-outlined text-text-primary" data-icon="photo_camera">photo_camera</span>
+<span class="font-button-label text-button-label text-text-primary">Chụp ảnh bằng camera</span>
+</button>
+</section>
+<!-- Submit Button (Disabled State) -->
+<section class="w-full mt-auto mb-lg">
+<button class="w-full bg-surface-container-highest text-text-secondary rounded-[12px] py-sm px-md font-button-label text-button-label flex items-center justify-center cursor-not-allowed opacity-70" disabled="">
+                Phân loại ảnh
+            </button>
+</section>
+<!-- Tips Section (Bento style grid for tips) -->
+<section class="w-full bg-surface rounded-xl border border-border p-sm shadow-sm">
+<h4 class="font-button-label text-button-label text-text-primary mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-container" data-icon="lightbulb" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+                Mẹo để dự đoán chính xác hơn
+            </h4>
+<div class="grid grid-cols-1 gap-xs">
+<div class="flex items-start gap-xs bg-background p-xs rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm mt-[2px]" data-icon="wb_sunny">wb_sunny</span>
+<span class="font-caption text-caption text-text-secondary">Đảm bảo ảnh có <strong>đủ sáng</strong>, tránh chụp ngược sáng.</span>
+</div>
+<div class="flex items-start gap-xs bg-background p-xs rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm mt-[2px]" data-icon="center_focus_strong">center_focus_strong</span>
+<span class="font-caption text-caption text-text-secondary">Đặt trái cây <strong>nằm giữa</strong> khung hình, rõ nét.</span>
+</div>
+<div class="flex items-start gap-xs bg-background p-xs rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm mt-[2px]" data-icon="wallpaper">wallpaper</span>
+<span class="font-caption text-caption text-text-secondary">Chọn nền đơn giản, <strong>ít vật thể nền</strong> gây xao nhãng.</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-inverse-surface border-t border-border dark:border-outline-variant shadow-sm fixed bottom-0 w-full z-50 rounded-t-xl flex justify-around items-center px-sm py-xs">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-container text-on-primary-container dark:text-primary-fixed rounded-full px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-caption text-caption font-medium">Home</span>
+</a>
+<!-- History (Inactive) -->
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-surface-variant px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="history">history</span>
+<span class="font-caption text-caption">History</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex flex-col items-center justify-center text-text-secondary dark:text-surface-variant px-lg py-1 hover:bg-surface-container-low dark:hover:bg-on-surface-variant active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-caption text-caption">Settings</span>
+</a>
+</nav>
+</body></html>

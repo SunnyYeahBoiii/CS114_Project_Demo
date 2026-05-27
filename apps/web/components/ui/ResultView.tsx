@@ -11,6 +11,11 @@ interface ResultViewProps {
 export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
   const { status, confidence, fruitName, condition, suggestion } = result;
   const isHealthy = status === "healthy";
+  const confidenceValue = Math.max(0, Math.min(100, confidence));
+  const displayFruitName =
+    fruitName && fruitName !== "Unknown"
+      ? fruitName
+      : "Chưa xác định loại trái cây";
 
   const handleSaveToHistory = () => {
     alert("Tính năng 'Lưu vào lịch sử' đang được phát triển.");
@@ -36,7 +41,7 @@ export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
         {/* Analyzed Image */}
         <div className="relative h-[280px] w-full bg-surface-container-high">
           <Image
-            alt={fruitName}
+            alt="Ảnh trái cây đã phân tích"
             fill
             className="w-full h-full object-cover"
             src={previewUrl}
@@ -82,7 +87,7 @@ export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
                   isHealthy ? "text-primary" : "text-danger"
                 }`}
               >
-                {confidence}%
+                {confidenceValue}%
               </span>
             </div>
             {/* Custom Progress Bar */}
@@ -91,7 +96,7 @@ export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
                 className={`h-full rounded-full transition-all duration-500 ${
                   isHealthy ? "bg-primary-container" : "bg-danger"
                 }`}
-                style={{ width: `${confidence}%` }}
+                style={{ width: `${confidenceValue}%` }}
               ></div>
             </div>
           </div>
@@ -104,24 +109,6 @@ export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
           Thông tin chi tiết
         </h3>
         <div className="flex flex-col gap-sm">
-          {/* Fruit Name */}
-          <div className="flex items-start gap-xs">
-            <span
-              className="material-symbols-outlined mt-[3px] text-xl text-primary"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-            >
-              category
-            </span>
-            <div>
-              <span className="font-caption text-caption text-text-secondary block">
-                Loại trái cây
-              </span>
-              <span className="font-body text-body font-semibold text-text-primary">
-                {fruitName}
-              </span>
-            </div>
-          </div>
-
           {/* Condition */}
           <div className="flex items-start gap-xs">
             <span
@@ -140,24 +127,6 @@ export function ResultView({ result, previewUrl, onReset }: ResultViewProps) {
                 }`}
               >
                 {condition}
-              </span>
-            </div>
-          </div>
-
-          {/* Suggestion */}
-          <div className="flex items-start gap-xs">
-            <span
-              className="material-symbols-outlined mt-[3px] text-xl text-primary"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-            >
-              tips_and_updates
-            </span>
-            <div>
-              <span className="font-caption text-caption text-text-secondary block">
-                Gợi ý
-              </span>
-              <span className="font-body text-body text-text-primary leading-relaxed">
-                {suggestion}
               </span>
             </div>
           </div>

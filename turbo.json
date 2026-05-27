@@ -1,6 +1,15 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "FRUITCHECK_API_BASE_URL",
+    "FRUITCHECK_API_TIMEOUT_MS",
+    "FRUITCHECK_USE_MOCK_CLASSIFIER",
+    "FRUITCHECK_MODEL_PATH",
+    "FRUITCHECK_SCALER_PATH",
+    "FRUITCHECK_EXPECTED_FEATURE_COUNT",
+    "FRUITCHECK_XGBOOST_N_JOBS"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

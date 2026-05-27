@@ -8,6 +8,11 @@ export interface ClassificationResult {
   fruitName: string;
   condition: string;
   suggestion: string;
+  rawLabel?: string | null;
+  modelName?: string | null;
+  probabilities?: Record<string, number> | null;
+  bbox?: [number, number, number, number] | null;
+  featureShape?: number[] | null;
 }
 
 export type Action =

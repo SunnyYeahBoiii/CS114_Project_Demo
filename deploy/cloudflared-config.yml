@@ -1,0 +1,16 @@
+# Install example:
+#   mkdir -p ~/.cloudflared
+#   cp deploy/cloudflared-config.yml ~/.cloudflared/config.yml
+#   cloudflared tunnel run fruitcheck
+#
+# Replace:
+#   <TUNNEL_UUID> with the tunnel id from `cloudflared tunnel list`
+#   <PUBLIC_HOSTNAME> with your Cloudflare DNS name, for example fruitcheck.example.com
+
+tunnel: <TUNNEL_UUID>
+credentials-file: /home/ubuntu/.cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: <PUBLIC_HOSTNAME>
+    service: http://127.0.0.1:8080
+  - service: http_status:404

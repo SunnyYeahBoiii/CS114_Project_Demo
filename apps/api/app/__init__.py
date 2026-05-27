@@ -1,0 +1,1 @@
+"""FruitCheck FastAPI application package."""
